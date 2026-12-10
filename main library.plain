@@ -4297,15 +4297,15 @@ To draw a line as wide as a box with a color:
 Put the color into the context's color.
 Stroke the box's width.
 
-To draw a line between some twips and some other twips long;
-To draw a line between some twips to some other twips long;
-To draw a line some twips to some other twips long;
-To stroke a line some twips to some other twips long:
+To draw a line between some number called twips and some number called other twips long;
+To draw a line between some number called twips to some number called other twips long;
+To draw a line some number called twips to some other twips long;
+To stroke a line some number called twips to some number called other twips long:
 Pick some third twips between the twips and the other twips.
 Stroke the line the third twips long.
 
-To draw a line some twips long;
-To stroke a line some twips long:
+To draw a line some number called twips long;
+To stroke a line some number called twips long:
 \Wait for the delay. ***
 Put the context's spot into the line's start.
 Put the context's spot into the line's end.
@@ -4316,8 +4316,8 @@ Put the line's end into the context's spot.
 Draw the line with the context's color.
 \If the delay is positive, refresh the screen.
 
-To draw a line using some twips as the length;
-To draw a line using some twips for the length:
+To draw a line using some number called twips as the length;
+To draw a line using some number called twips for the length:
 Stroke the twips.
 
 To draw a line with a color:
@@ -4336,7 +4336,7 @@ Output moveto given the line's start.
 Output lineto given the line's end.
 Output stroke and fill given the color and the clear color.
 
-To draw a line with a color around some twips long; \ "around" is significant here
+To draw a line with a color around some number called twips long; \ "around" is significant here
 To draw a line with a color about some twips long; \ "about" is significant here
 To stroke a line with a color around some twips long; \ "around" is significant here
 To stroke a line with a color about some twips long: \ "about" is significant here
@@ -4344,15 +4344,15 @@ Put the twips divided by 2 into some other twips.
 Pick some third twips between the twips minus the other twips and the twips plus the other twips.
 Stroke the line with the color the third twips long.
 
-To draw a line with a color some twips long;
-To stroke a line with a color some twips long:
+To draw a line with a color some number called twips long;
+To stroke a line with a color some number called twips long:
 Put the color into the context's color.
 Put the context's spot into the line's start.
 Stroke the twips.
 Put the context's spot into the line's end.
 
-To draw a line with a color some twips to some other twips long;
-To stroke a line with a color some twips to some other twips long:
+To draw a line with a color some number called twips to some number called other twips long;
+To stroke a line with a color some number called twips to some number called other twips long:
 Pick some third twips between the twips and the other twips.
 Stroke the line with the color the third twips long.
 
@@ -14308,7 +14308,7 @@ Turn left.
 Stroke 9/8 square.
 Restore the context.
 
-To stroke some twips:
+To stroke some numbers called twips:
 Draw a line the twips long.
 
 To stroke the two glyph:
