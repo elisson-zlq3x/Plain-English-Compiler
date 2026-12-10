@@ -9595,7 +9595,7 @@ Put the box's center's y plus the twips into the bounding box's top.
 Put the bounding box's top plus the other twips into the bounding box's bottom.
 Pick the spot anywhere in the bounding box.
 
-To pick a spot within a distance of another spot:
+To pick a spot within some twips called distance of another spot:
 Pick the spot's x within the distance of the other spot's x.
 Pick the spot's y within the distance of the other spot's y.
 Put the spot into the context's spot.
