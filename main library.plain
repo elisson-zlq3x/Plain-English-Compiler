@@ -8662,7 +8662,7 @@ Move the polygon up the other twips.
 To move a polygon right some twips:
 Move the polygon given the twips and 0.
 
-To move a polygon right some twips and up down other twips:
+To move a polygon right some twips and up down some other twips:
 Move the polygon right the twips.
 Move the polygon down the other twips.
 
