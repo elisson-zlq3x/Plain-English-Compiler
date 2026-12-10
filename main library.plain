@@ -8651,7 +8651,7 @@ Repeat.
 To move a polygon left some twips:
 Move the polygon given - the twips and 0.
 
-To move a polygon left some twips and up down other twips:
+To move a polygon left some twips and up down some other twips:
 Move the polygon left the twips.
 Move the polygon down the other twips.
 
