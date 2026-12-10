@@ -6191,17 +6191,17 @@ Destroy the hfont of the canvas.
 To get a width given a string and a font: \ assumes memory canvas
 Get the width given the string and the memory canvas and the font.
 
-To get an coord called x coord given a string and a box (fast - center):
+To get a number called x coord given a string and a box (fast - center):
 Get a width given the string and the memory canvas.
 Get an abca and an abcc given the string and the memory canvas.
 Put the width minus the abca minus the abcc into the width.
 Put the box's width minus the width divided by 2 minus the abca into the x.
 
-To get an coord called x coord given a string and a box (fast - left):
+To get a number called x coord given a string and a box (fast - left):
 Get an abca given the string and the memory canvas.
 Put - the abca into the x.
 
-To get an coord called x coord given a string and a box (fast - right):
+To get a number called x coord given a string and a box (fast - right):
 Get an abca and an abcc given the string and the memory canvas.
 Get a width given the string and the memory canvas.
 Put the width minus the abca minus the abcc into the width.
