@@ -394,9 +394,9 @@ To add a variable to some variables given a kind and a locus:
   Append the variable to the variables.
   Put the locus into the variable's locus.
   
-  The adding built-in memory routines timer is a timer.
+The adding built-in memory routines timer is a timer.
   
-  The adding built-in startup routine timer is a timer.
+The adding built-in startup routine timer is a timer.
   
 To address some entries:
   Get an entry from the entries.
@@ -537,7 +537,7 @@ To address some variables given an address:
   Address the variable given the address.
   Repeat.
   
-  The addressing timer is a timer.
+The addressing timer is a timer.
   
 To advance a buffer:
   Append the return byte to the buffer.
@@ -693,7 +693,7 @@ To attach a hex string and a number to another hex string:
   
 To attach a hex string to another hex string: employ append a string to another string.
   
-To blurt bytes given a pointer and a length and a buffer and an offset:
+To blurt bytes given a pointer and a number called length and a buffer and an number called offset:
   Put the buffer's first plus the offset into another pointer.
   Copy bytes from the pointer to the other pointer for the length.
   
@@ -777,7 +777,7 @@ To blurt some variables into a buffer:
   
 A borough has a base address, a length and a size.
   
-  The break tag is a tag equal to 1.
+The break tag is a tag equal to 1.
   
 To bubble a monikette:
   If the monikette is nil, exit.
@@ -848,13 +848,13 @@ To calculate the redefinition offsets in some types:
   Calculate the redefinition offsets in the type.
   Repeat.
   
-  The calculating timer is a timer.
+The calculating timer is a timer.
   
-  The call external tag is a tag equal to 2.
+The call external tag is a tag equal to 2.
   
-  The call indirect tag is a tag equal to 3.
+The call indirect tag is a tag equal to 3.
   
-  The call internal tag is a tag equal to 4.
+The call internal tag is a tag equal to 4.
   
 To check for invalid optional info on a type:
   If the compiler's abort flag is set, exit.
@@ -882,7 +882,7 @@ To clear a term:
   Void the term's variable.
   Clear the term's phrase.
   
-  The code borough is a borough.
+The code borough is a borough.
   
 To compile the bodies of the routines:
   Compile the body of the routine called "initialize before run".
@@ -1276,7 +1276,7 @@ To compile the headers of some routines:
   
 To compile a literal given a rider:
   If the compiler's abort flag is set, exit.
-  Add the literal to the literals given the rider's token's first.
+  Add the literal to the literals given the rider's token's first as a locus.
   If the rider's token is any flag literal, compile the literal given the rider (flag); exit.
   If the rider's token is any hex literal, compile the literal given the rider (hex); exit.
   If the rider's token is any numeric literal, compile the literal given the rider (numeric); exit.
@@ -1376,14 +1376,17 @@ To compile some monikettes and some parameters given a rider (definite article):
 To compile some monikettes and some parameters given a rider (indefinite article):
   If the compiler's abort flag is set, exit.
   Add a parameter to the parameters given "parameter" and the rider's token's first as a locus.
-  If the rider's token is "another", put "other" into the parameter's name.
+  If the rider's token is "another", 
+    Put "other" into the parameter's name.
   Move the rider (compiler rules).
   Scan a name given the rider.
   Extend the parameter's name with the name.
-  If the rider's token is "called", compile the call'd part given the rider and the parameter.
+  If the rider's token is "called", 
+    Compile the call'd part given the rider and the parameter.
   Resolve the parameter.
   If the parameter is duplicated in the parameters, 
-    Abort with "Dude, you already have a parameter called '" then the parameter's name then "'." and the parameter's locus; exit.
+    Abort with "Dude, you already have a parameter called '" then the parameter's name then "'." and the parameter's locus; 
+    Exit.
   Add a monikette to the monikettes given the parameter's type.
   
 To compile some monikettes and some parameters given a rider (monikette string):
@@ -1555,14 +1558,14 @@ To compile the next statement given a rider (privatize):
   If the compiler's abort flag is set, exit.
   If the term's variable is nil, abort with "Invalid 'privatize', I don't understand the variable '" then the term's phrase then "'." and the rider; exit.
   If the term's kind is not "parameter", abort with "You can only privatize parameters." and the rider; exit.
-  Add a local to the current routine's locals given "local" and the rider's token's first.
+  Add a local to the current routine's locals given "local" and the rider's token's first as a locus.
   Put the term's name into the local's name.
   Put the term's nickname into the local's nickname.
   Put the term's type name into the local's type name.
   Resolve the local.
   Prepend "original " to the term's name.
   If the term's nickname is not blank, prepend "original " to the term's nickname.
-  Add several fragments given "put" and the term's variable and "into" and the local and the rider's token's first.
+  Add several fragments given "put" and the term's variable and "into" and the local and the rider's token's first as a locus.
   If the rider's token is not the period byte, abort with "You seem to have forgotten a period around here." and the rider; exit.
   Move the rider (compiler rules).
   
@@ -1715,22 +1718,24 @@ To compile a term given a rider (negated term):
   If the other term's variable is nil, abort with "Invalid negate, I don't understand the variable '" then the other term's phrase then "'." and the rider; exit.
   Add an intermediate given the other term's type name and the rider's token's first.
   Add several fragments given "put" and the other term's variable and "into" and the intermediate and the other term's locus.
-  Add two fragments given "negate" and the intermediate and the rider's token's first.
+  Add two fragments given "negate" and the intermediate and the rider's token's first as a locus.
   Put the intermediate into the term's variable.
   Clear the term's phrase.
   
 To compile a term given a rider (new local):
   If the compiler's abort flag is set, exit.
   If the current routine is nil, abort with "I don't know what you're trying to pull here." and the rider; exit.
-  Add a local to the current routine's locals given "local" and the rider's token's first.
+  Add a local to the current routine's locals given "local" and the rider's token's first as a locus.
   If the rider's token is "another", put "other" into the local's name.
   Move the rider (compiler rules).
   Scan a name given the rider.
   Extend the local's name with the name.
   If the rider's token is "called", compile the call'd part given the rider and the local.
   Resolve the local.
-  If the local is duplicated in the current routine's parameters, abort with "'" then the local's name then "' is already in use as a parameter." and the local's locus; exit.
-  If the local is duplicated in the current routine's locals,abort with "'" then the local's name then "' is already in use as a local variable." and the local's locus; exit.
+  If the local is duplicated in the current routine's parameters,
+    Abort with "'" then the local's name then "' is already in use as a parameter." and the local's locus; exit.
+  If the local is duplicated in the current routine's locals,
+    Abort with "'" then the local's name then "' is already in use as a local variable." and the local's locus; exit.
   Eliminate duplicate nicknames given the local and the current routine's nickname index.
   Put the local into the term's variable.
   Clear the term's phrase.
@@ -1745,8 +1750,9 @@ To compile a term given a rider (posigated term):
   
 To compile a term given a rider (possessive - magnitude):
   If the compiler's abort flag is set, exit.
-  If the term's variable is nil, abort with "Invalid use of magnitude, I don't understand the variable '" then the term's phrase then "'." and the rider; exit.
-  Add a literal to the literals given the rider's token's first.
+  If the term's variable is nil, 
+    Abort with "Invalid use of magnitude, I don't understand the variable '" then the term's phrase then "'." and the rider; exit.
+  Add a literal to the literals given the rider's token's first as a locus.
   Convert the term's type's length to the literal's data.
   Put "number" into the literal's type name.
   Resolve the literal.
@@ -1762,7 +1768,7 @@ To compile a term given a rider (possessive - target):
 To compile a term given a rider (possessive - whereabouts):
   If the compiler's abort flag is set, exit.
   If the term's variable is nil, abort with "Invalid use of whereabouts, I don't understand the variable '" then the term's phrase then "'." and the rider; exit.
-  Add an intermediate given "pointer" and the rider's token's first. 
+  Add an intermediate given "pointer" and the rider's token's first as a locus.
   Add a fragment given the load address tag and the term's variable and the intermediate.
   Put the intermediate into the term's variable.
   Clear the term's phrase.
@@ -1790,7 +1796,7 @@ To compile a term given a rider (runtime ratio):
   Compile another term given the rider.
   If the compiler's abort flag is set, exit.
   If the other term's variable is nil, abort with "Invalid use of /, I don't understand the variable '" then the other term's phrase then "'." and the rider; exit.
-  Add an intermediate given "ratio" and the rider's token's first.
+  Add an intermediate given "ratio" and the rider's token's first as a locus.
   Add several fragments given "put" and the term's variable and "and" and the other term's variable and "into" and the intermediate and the rider's token's first.
   Put the intermediate into the term's variable.
   Clear the term's phrase.
@@ -1869,9 +1875,9 @@ A name count,
 A exe buffer,
 A listing buffer.
   
-  The compiling routine bodies timer is a timer.
+The compiling routine bodies timer is a timer.
   
-  The compiling routine headers timer is a timer.
+The compiling routine headers timer is a timer.
   
 To convert some monikettes to a moniker:
   Convert the monikettes to the moniker given the monikettes' last.
@@ -1890,8 +1896,8 @@ To convert a nibble substring to a string: employ convert a nibble string to a h
 To convert a term for concatenation given a rider: \ used for right-side THEN operand
   If the term's variable is nil, abort with "I don't understand the variable '" then the term's phrase then "'." and the rider; exit.
   If the term's type can be reduced to "string", exit.
-  Add an intermediate given "string" and the rider's token's first.
-  Add the put or convert fragments given the term's variable and the intermediate and the rider's token's first.
+  Add an intermediate given "string" and the rider's token's first as a locus.
+  Add the put or convert fragments given the term's variable and the intermediate and the rider's token's first as a locus.
   Put the intermediate into the term's variable.
   Clear the term's phrase.
   
@@ -1973,15 +1979,15 @@ To create a variable given a kind:
   Put the kind into the variable's kind.
   Put 1 into the variable's count.
   
-  The current header address is an address.
+The current header address is an address.
   
-  The current name address is an address.
+The current name address is an address.
   
-  The current routine is a routine.
+The current routine is a routine.
   
-  The current thunk address is an address.
+The current thunk address is an address.
   
-  The data borough is a borough.
+The data borough is a borough.
   
 To decide if any of some monikettes are negative words:
   Get a monikette from the monikettes.
@@ -2522,7 +2528,7 @@ To decide if a variable is duplicated in some variables:
   If the other variable's name is the variable's name, say yes.
   Repeat.
   
-  The dereference tag is a tag equal to 5.
+The dereference tag is a tag equal to 5.
   
 A dos header is a record with
 A wyrd called signature,
@@ -2567,7 +2573,7 @@ To eliminate duplicate nicknames given a variable and an index:
   Clear the other variable's nickname.
   Clear the variable's nickname.
   
-  The end if tag is a tag equal to 6.
+The end if tag is a tag equal to 6.
   
 An entry is a thing with
 A name address,
@@ -2575,9 +2581,9 @@ A thunk address,
 A name,
 An address.
   
-  The epilog tag is a tag equal to 7.
+The epilog tag is a tag equal to 7.
   
-  The exit tag is a tag equal to 8.
+The exit tag is a tag equal to 8.
   
 An expression is a term.
   
@@ -2607,7 +2613,7 @@ To finalize the compiler:
   Destroy the types.
   Destroy the source files.
   
-  The finalize tag is a tag equal to 9.
+The finalize tag is a tag equal to 9.
   
 To find an entry given a string and some entries:
   Void the entry.
@@ -2819,15 +2825,15 @@ To get a count given some imports (all entries plus markers):
   
 A global body is a substring.
   
-  The global index is an index.
+The global index is an index.
   
 A global is a variable.
   
-  The globals are some globals.
+The globals are some globals.
   
-  The image base is an address equal to 4194304 [$00400000].
+The image base is an address equal to 4194304 [$00400000].
   
-  The import borough is a borough.
+The import borough is a borough.
   
 An import header is a record with
 An address called original first thunk,
@@ -2843,9 +2849,9 @@ A name,
 An import header,
   Some entries.
   
-  The imports are some imports.
+The imports are some imports.
   
-  The increment tag is a tag equal to 10.
+The increment tag is a tag equal to 10.
   
 To index a global:
   If the compiler's abort flag is set, exit.
@@ -2916,7 +2922,7 @@ To index a type given a name:
   If the locus is nil, put the existing type's locus into the locus. \ point the error to a type in the source code, not a generated type
   Abort with "I think I've seen this '" then the name then "' type somewhere before; it must be a duplicate." and the locus.
   
-  The indexing utilities timer is a timer.
+The indexing utilities timer is a timer.
   
 To initialize the compiler:
   
@@ -3022,11 +3028,11 @@ To initialize a pe header (version information):
   Put 0 [$0000] into the pe header's subsystemminorversion.
   Put 3 [$0003] into the pe header's subsystem.  \ was 2
   
-  The intel tag is a tag equal to 11.
+The intel tag is a tag equal to 11.
   
 An intermediate is a local.
   
-  The jump false tag is a tag equal to 12.
+The jump false tag is a tag equal to 12.
   
 To link:
   Round up borough sizes.
@@ -3040,7 +3046,7 @@ To link:
   Blurt the literals into the compiler's exe.
   Blurt the routines into the compiler's exe.
   
-  The linking timer is a timer.
+The linking timer is a timer.
   
 To list:
   Clear the compiler's listing.
@@ -3290,21 +3296,21 @@ To list some variables under a string in a buffer:
   List the variables in the buffer.
   Advance the buffer.
   
-  The literal index is an index.
+The literal index is an index.
   
 A literal is a variable.
   
-  The literals are some literals.
+The literals are some literals.
   
-  The load address tag is a tag equal to 13.
+The load address tag is a tag equal to 13.
   
-  The load eax tag is a tag equal to 14.
+The load eax tag is a tag equal to 14.
   
 A local is a variable.
   
 A locus is a byte pointer.
   
-  The loop tag is a tag equal to 15.
+The loop tag is a tag equal to 15.
   
 A moniker is a string.
   
@@ -3414,7 +3420,7 @@ A nibble substring is a substring.
   
 A nickname is a name.
   
-  The not tag is a tag equal to 16.
+The not tag is a tag equal to 16.
   
 To offset the locals in a routine:
   If the routine is nil, exit.
@@ -3460,7 +3466,7 @@ To offset the parameters in some routines:
   Offset the parameters in the routine.
   Repeat.
   
-  The offsetting timer is a timer.
+The offsetting timer is a timer.
   
 A parameter is a variable.
   
@@ -3574,13 +3580,13 @@ To pluralize a string: \ nouns only
   If the string ends with "z", append "es" to the string; exit.
   Append "s" to the string.
   
-  The prolog tag is a tag equal to 17.
+The prolog tag is a tag equal to 17.
   
 A prototype string has a first byte pointer and a last byte pointer.
   
-  The push address tag is a tag equal to 18.
+The push address tag is a tag equal to 18.
   
-  The push value tag is a tag equal to 19.
+The push value tag is a tag equal to 19.
   
 To put the compiler's exe path into a path:
   Extract a designator from the compiler's directory.
@@ -3637,7 +3643,7 @@ To load some source files:
   Load the source file.
   Repeat.
   
-  The loading timer is a timer.
+The loading timer is a timer.
   
 To reduce some monikettes for utility use:
   Get a monikette from the monikettes.
@@ -3695,7 +3701,7 @@ To remove any negatives from some monikettes returning a flag:
   If the monikette's string ends with "n't", reverse the flag; remove trailing bytes from the monikette's string given 3; repeat.
   Repeat.
   
-  The repeat tag is a tag equal to 21.
+The repeat tag is a tag equal to 21.
   
 To resolve a field:
   If the compiler's abort flag is set, exit.
@@ -3863,9 +3869,9 @@ To resolve a variable (explicit type name):
   Find the variable's type given the variable's type name and the type index.
   If the variable's type is nil, abort with "I can't find the '" then the variable's type name then "' type." and the variable's locus; exit.
   
-  The resolving globals timer is a timer.
+The resolving globals timer is a timer.
   
-  The resolving types timer is a timer.
+The resolving types timer is a timer.
   
 To round up borough sizes:
   Put the import borough's length into the import borough's size.
@@ -3875,13 +3881,13 @@ To round up borough sizes:
   Put the code borough's length into the code borough's size.
   Round the code borough's size up to the nearest multiple of 4096.
   
-  The routine address tag is a tag equal to 22.
+The routine address tag is a tag equal to 22.
   
 A routine body is a substring.
   
 A routine header is a substring.
   
-  The routine index is an index.
+The routine index is an index.
   
 A routine is a thing with
 A locus (reference),
@@ -3900,9 +3906,9 @@ An address.
   
 A routine reference is some monikettes.
   
-  The routines are some routines.
+The routines are some routines.
   
-  The save eax tag is a tag equal to 20.
+The save eax tag is a tag equal to 20.
   
 To scan any optional info for a type given a rider:
   If the compiler's abort flag is set, exit.
@@ -3978,7 +3984,7 @@ To scan a field given a rider (type part):
   
 To scan some fields given a rider:
   If the compiler's abort flag is set, exit.
-  Add a field to the fields given "field" and the rider's token's first.
+  Add a field to the fields given "field" and the rider's token's first as a locus.
   Scan the field given the rider.
   If the rider's token is not any pause, exit.
   Scan any pauses given the rider.
@@ -4000,7 +4006,7 @@ To scan a global body given a rider:
   
 To scan a global given a rider:
   If the compiler's abort flag is set, exit.
-  Add the global to the globals given "global" and the rider's token's first.
+  Add the global to the globals given "global" and the rider's token's first as a locus.
   Move the rider (compiler rules).
   Scan the global's name given the rider.
   If the rider's token is "has" or "have", scan the global given the rider (has or have); exit.
@@ -4086,7 +4092,7 @@ To scan a routine body given a rider:
   
 To scan a routine given a rider:
   If the compiler's abort flag is set, exit.
-  Add the routine to the routines given the rider's token's first.
+  Add the routine to the routines given the rider's token's first as a locus.
   Move the rider (compiler rules).
   Scan the routine's routine header given the rider.
   If the rider's token is the semi-colon byte, scan the routine given the rider (alternate wording); exit.  \ *** for alternate wordings
@@ -4140,7 +4146,7 @@ To scan some source files:
   
 To scan a type given a rider:
   If the compiler's abort flag is set, exit.
-  Add the type to the types given the rider's token's first.
+  Add the type to the types given the rider's token's first as a locus.
   Move the rider (compiler rules).
   Scan the type's name given the rider.
   Put the type's name into the type's plural name.
@@ -4176,7 +4182,7 @@ To scan a type given a rider (unit of measure):
   Move the rider (compiler rules).
   Index the type.
   
-  The scanning timer is a timer.
+The scanning timer is a timer.
   
 A scratch is a local.
   
@@ -4219,7 +4225,7 @@ To skip to the next word in a substring:
   
 A source file is a thing with a path and a buffer.
   
-  The source files are some source files.
+The source files are some source files.
   
 A tag is a number.
   
@@ -4312,7 +4318,8 @@ To transmogrify a fragment (prolog):
   Attach $55 to the fragment's code. \ push ebp
   Attach $8BEC to the fragment's code. \ mov ebp,esp
   Put the current routine's local size divided by 4 into a number.
-  If the number is not 0, attach $B9 and the number and $6A004975FB to the fragment's code. \ mov ecx,number; loop: push 0; dec ecx; jnz loop
+  If the number is not 0, 
+    Attach $B9 and the number and $6A004975FB to the fragment's code. \ mov ecx,number; loop: push 0; dec ecx; jnz loop
   If the current routine's callback flag is set, attach $535657 to the fragment's code. \ push ebx, esi, edi
   
 To transmogrify a fragment (push address):
@@ -4372,9 +4379,9 @@ To transmogrify some routines:
   Transmogrify the routine.
   Repeat.
   
-  The transmogrifying timer is a timer.
+The transmogrifying timer is a timer.
   
-  The type index is an index.
+The type index is an index.
   
 A type is a thing with
 A locus (reference),
@@ -4390,9 +4397,9 @@ A optional info resolved flag.
   
 A type name is a name.
   
-  The types are some types.
+The types are some types.
   
-  The utility index is an index.
+The utility index is an index.
   
 A variable is a thing with
 A locus (reference),
@@ -4411,5 +4418,4 @@ An initializer string [globals only],
 A literal (reference) [globals only - constant with which to initalize the global],
 A hex string called data [literals only].
   
-  The writing timer is a timer.
-  
+The writing timer is a timer.
