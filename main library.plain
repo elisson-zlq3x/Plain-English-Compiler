@@ -7476,7 +7476,7 @@ If the polygon is nil, exit.
 Create another vertex given the spot.
 Insert the other vertex into the polygon's vertices after the vertex.
 
-To insert a string into another string before a byte#:
+To insert a string into another string before a number called byte#:
 If the string's length is 0, exit.
 Privatize the byte#.
 Limit the byte# to 1 and the other string's length plus 1.
@@ -10499,8 +10499,8 @@ Intel $41. \ inc ecx \ add 1
 Intel $8B950C000000. \ mov edx,[ebp+12] \ the number
 Intel $890A. \ mov [edx],ecx
 
-To put a string's width into a number called width:
-Get the width given the string and the memory canvas and the default font.
+To put a string's width into a number called string width:
+Get the string width as a width given the string and the memory canvas and the default font.
 
 To put a substring into another substring:
 Copy bytes from the substring's whereabouts to the other substring's whereabouts for the substring's magnitude.
@@ -12449,7 +12449,7 @@ Put the box's left-bottom into the context's spot.
 Face west.
 
 To start at the bottom of a horizontal line:
-Put the vertical line's end into the context's spot.
+Put the horizontal line's end into the context's spot.
 
 To start at the bottom right corner of a box facing east:
 Put the box's right-bottom into the context's spot.
@@ -15053,7 +15053,7 @@ Call "kernel32.dll" "WriteFile" with
 
 To write a byte without advancing:
 Put the byte into a string.
-Write the string without advancing.
+\Write the string without advancing.
 
 To write a flag:
 Convert the flag to a string.
@@ -15061,7 +15061,7 @@ Write the string.
 
 To write a flag without advancing:
 Convert the flag to a string.
-Write the string without advancing.
+\Write the string without advancing.
 
 To write a fraction:
 Convert the fraction to a string.
@@ -15069,7 +15069,7 @@ Write the string.
 
 To write a fraction without advancing:
 Convert the fraction to a string.
-Write the string without advancing.
+\Write the string without advancing.
 
 To write a number:
 Convert the number to a string.
@@ -15077,7 +15077,7 @@ Write the string.
 
 To write a number without advancing:
 Convert the number to a string.
-Write the string without advancing.
+\Write the string without advancing.
 
 To write some quoras in a box:
 \Draw the box with the red color and the clear color. \ temp ***
