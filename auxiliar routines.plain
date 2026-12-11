@@ -32,13 +32,13 @@ If the project directory is blank,
   Exit.
 If the project directory's last byte pointer's target is not the backslash byte,
   Append the backslash byte to the project directory.
-If the project directory is not in the file system,
+If the project directory as a path is not in the file system,
   Cluck;
   Write "Error. The directory " then the project directory then " could not be found in the filesystem" then the CRLF string to StdOut;
   Exit.
 Write "Compiling project at '" then the project directory then "' ..." then the CRLF string to StdOut. \ Compilation starts here
 Write the CRLF string to StdOut.
-Compile the project directory.
+Compile the project directory as a directory.
 If the compiler's abort flag is set, 
   \Abort with the compiler's abort message;
   \Write the compiler's abort message to StdOut;

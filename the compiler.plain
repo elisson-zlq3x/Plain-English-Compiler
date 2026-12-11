@@ -1856,7 +1856,7 @@ To compile a term given a rider and a name (possessive - field):
   Compile the term given the rider and the first field term.
   Compile the term given the rider and the deep field term.
   
-  The compiler has
+ The compiler has
 A directory,
 A timer,
 An abort flag,
